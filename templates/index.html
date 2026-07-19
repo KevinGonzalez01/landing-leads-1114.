@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<!-- TODO Paso 1: title descriptivo, menos de 60 caracteres -->
+<title>Esta pagina es un formulario del curso de programacion de 1114 te pide llenarlo con el nombre, correo y lo que el usuario quiera apender. Por medio de este el usuario se inscribe y espera a que lo contactemos</title>
+<!-- TODO Paso 1: meta description, menos de 155 caracteres -->
+<meta name="description" content="Esta pagina se creo con el fin de tener un sistema que guarde la informacion de nuestros posibles clientes que quieran acceder a nuestro curso de programacion, pide la informacion del cliente, la cual es: el nombre, correo y lo que le interesa aprender.
+Cuando envia el formulario completado se registra y queda guardado en nuestra base de datos, y el usuario espera a que lo contactemos.
+El formulario se hace con el fin de tener clientes con una alta probabilidad de comprar nuestro curso.">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+<!-- TODO Paso 1: un solo H1, distinto al title -->
+<h1>Curso de Programacion</h1>
+<!-- TODO Paso 1: agrega el atributo alt describiendo la imagen -->
+<img src="Yoshi imagen.jpg" alt="La imagen no carga">
+</header>
+<main>
+<p>Curso de programación 1114 — inscríbete y te contactamos.</p>
+<form action="/enviar" method="POST">
+<label for="nombre">Nombre</label>
+<input type="text" id="nombre" name="nombre" required>
+
+<label for="correo">Correo</label>
+<input type="email" id="correo" name="correo" required>
+
+<label for="interes">¿Qué te interesa aprender?</label>
+<input type="text" id="interes" name="interes">
+<!-- Paso 3: activa la versión que corresponda según ?version=a o ?version=b
+-->
+{% if version == "b" %}
+<button type="submit">Reserva tu cupo gratis</button> 
+{% else %}
+<button type="submit">Enviar</button>
+{% endif %}
+</form>
+
+</main>
+</body>
+</html>
